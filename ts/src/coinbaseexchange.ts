@@ -1341,6 +1341,12 @@ export default class coinbaseexchange extends Exchange {
             } else {
                 request['end'] = this.iso8601 (until);
             }
+        } else if ((until !== undefined) && (parsedTimeframe !== undefined)) {
+            // the exchange ignores "end" when "start" is missing, so "start" is derived from the limit
+            const durationMilliseconds = parsedTimeframe * 1000;
+            const lastCandleOpen = until - (until % durationMilliseconds);
+            request['start'] = this.iso8601 (lastCandleOpen - ((cappedLimit - 1) * durationMilliseconds));
+            request['end'] = this.iso8601 (until);
         }
         const response = await this.publicGetProductsIdCandles (this.extend (request, paramsOmitted));
         //

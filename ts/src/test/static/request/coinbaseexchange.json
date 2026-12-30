@@ -232,6 +232,48 @@
                 "input": [
                     "BTC/USDT"
                 ]
+            },
+            {
+                "description": "spot ohlcv with until and limit, without since",
+                "method": "fetchOHLCV",
+                "url": "https://api.exchange.coinbase.com/products/BTC-USDT/candles?granularity=3600&start=2026-11-30T20%3A00%3A00.000Z&end=2026-12-01T00%3A00%3A00.000Z",
+                "input": [
+                    "BTC/USDT",
+                    "1h",
+                    null,
+                    5,
+                    {
+                        "until": 1796083200000
+                    }
+                ]
+            },
+            {
+                "description": "spot ohlcv with until that is not aligned to the timeframe, without since",
+                "method": "fetchOHLCV",
+                "url": "https://api.exchange.coinbase.com/products/BTC-USDT/candles?granularity=3600&start=2026-11-30T20%3A00%3A00.000Z&end=2026-12-01T00%3A30%3A00.000Z",
+                "input": [
+                    "BTC/USDT",
+                    "1h",
+                    null,
+                    5,
+                    {
+                        "until": 1796085000000
+                    }
+                ]
+            },
+            {
+                "description": "spot ohlcv with until, without since and limit",
+                "method": "fetchOHLCV",
+                "url": "https://api.exchange.coinbase.com/products/BTC-USDT/candles?granularity=3600&start=2026-11-18T13%3A00%3A00.000Z&end=2026-12-01T00%3A00%3A00.000Z",
+                "input": [
+                    "BTC/USDT",
+                    "1h",
+                    null,
+                    null,
+                    {
+                        "until": 1796083200000
+                    }
+                ]
             }
         ]
     }
